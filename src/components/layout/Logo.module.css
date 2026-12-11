@@ -1,0 +1,12 @@
+.logo {
+  color: var(--cream);
+  text-decoration: none;
+  font-family: var(--ff-display);
+  font-weight: 800;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+}
+
+.logo:hover {
+  color: var(--cream);
+}

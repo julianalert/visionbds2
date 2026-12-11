@@ -1,0 +1,25 @@
+:where(.heading) {
+  margin: 0;
+  font-family: var(--ff-display);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.dark .accent {
+  color: var(--gold);
+}
+
+/* On cream, gold text is unreadable (1.4:1): keep the text navy and
+   draw the same gold as a highlighter stroke behind it. */
+.light .accent {
+  padding: 0 0.06em;
+  background-image: linear-gradient(
+    transparent 56%,
+    var(--gold) 56%,
+    var(--gold) 88%,
+    transparent 88%
+  );
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}

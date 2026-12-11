@@ -1,0 +1,73 @@
+/* Vision, direction « L'Aube » v2 : design tokens and base styles. */
+
+:root {
+  /* Couleurs */
+  --night: #071a2c; /* fond principal */
+  --navy: #0b1f33; /* sections sombres, texte sur crème */
+  --cream: #f6efdf; /* sections claires */
+  --paper: #fffdf7; /* cartes sur crème */
+  --gold: #eec57a; /* accent unique : texte sur fond sombre, CTA, surligné sur crème */
+  --text-on-dark: #c9d3da; /* texte secondaire sur sombre */
+  --text-on-cream: #3e5161; /* texte secondaire sur crème */
+  --white: #ffffff;
+
+  /* Typographie (variables posées par next/font dans layout.tsx) */
+  --ff-display: var(--font-bricolage), system-ui, sans-serif;
+  --ff-body: var(--font-geist), system-ui, sans-serif;
+  --ff-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Espacements de section */
+  --section-y: clamp(80px, 9vw, 140px);
+
+  /* Grille : la navbar et tout le contenu partagent les mêmes bords. */
+  --gutter: clamp(20px, 4vw, 56px); /* marge latérale */
+  --content-max: 1328px; /* largeur max du contenu */
+  --frame-max: calc(var(--content-max) + 2 * var(--gutter)); /* contenu + marges */
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--cream);
+  font-family: var(--ff-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* :where() keeps specificity at zero so component classes always win. */
+:where(a) {
+  color: var(--gold);
+}
+
+:where(a:hover) {
+  color: var(--cream);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
+}

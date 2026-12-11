@@ -1,0 +1,10 @@
+.frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.image {
+  object-fit: cover;
+}

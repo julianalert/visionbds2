@@ -1,0 +1,98 @@
+.section {
+  background: var(--cream);
+  color: var(--navy);
+  padding: clamp(80px, 9vw, 130px) var(--gutter);
+}
+
+.inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.title {
+  flex: 1 1 520px;
+  font-size: clamp(36px, 4.2vw, 60px);
+}
+
+.intro {
+  flex: 0 1 380px;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text-on-cream);
+}
+
+.cards {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.card {
+  flex: 1 1 280px;
+  background: var(--paper);
+  border-radius: 20px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--ff-display);
+  font-weight: 700;
+  font-size: 26px;
+}
+
+.bio {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text-on-cream);
+}
+
+.vertical {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 28px;
+  border: 1px solid var(--navy);
+  border-radius: 20px;
+  color: var(--navy);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.vertical:hover {
+  background: var(--paper);
+  color: var(--navy);
+}
+
+.verticalLabel {
+  font-family: var(--ff-display);
+  font-weight: 500;
+  font-size: 22px;
+}
+
+.verticalLink {
+  font-family: var(--ff-mono);
+  font-size: 14px;
+  color: var(--navy);
+}

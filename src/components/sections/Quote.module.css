@@ -1,0 +1,39 @@
+.section {
+  position: relative;
+  min-height: 780px;
+  display: flex;
+  overflow: hidden;
+}
+
+.inner {
+  position: relative;
+  width: 100%;
+  max-width: calc(1100px + 48px);
+  margin: 0 auto;
+  padding: clamp(64px, 8vw, 110px) 24px 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.quote {
+  margin: 0;
+}
+
+.quote p {
+  margin: 0;
+  font-family: var(--ff-display);
+  font-weight: 700;
+  font-size: clamp(32px, 3.8vw, 54px);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--white);
+  text-shadow: 0 2px 24px rgba(7, 26, 44, 0.5);
+}
+
+/* Two classes: must beat the pill's align-self regardless of CSS order. */
+.inner .source {
+  align-self: center;
+}

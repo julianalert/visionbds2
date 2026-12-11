@@ -1,0 +1,62 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* Tailles */
+.sm {
+  padding: 12px 18px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.md {
+  padding: 15px 24px;
+  font-size: 16px;
+}
+
+.lg {
+  gap: 12px;
+  padding: 18px 30px;
+  font-size: 17px;
+}
+
+/* Variantes */
+.gold {
+  background: var(--gold);
+  color: var(--night);
+}
+
+.gold:hover {
+  background: var(--cream);
+  color: var(--night);
+}
+
+.cream {
+  background: var(--cream);
+  color: var(--night);
+}
+
+.cream:hover {
+  background: var(--gold);
+  color: var(--night);
+}
+
+.ghost {
+  padding-inline: 20px;
+  color: var(--white);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.ghost:hover {
+  color: var(--gold);
+}

@@ -1,0 +1,96 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* Revealed state: after scrolling, or while a header link has keyboard focus. */
+.scrolled,
+.header:focus-within {
+  background: rgba(7, 26, 44, 0.82);
+  border-bottom-color: rgba(246, 239, 223, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.bar {
+  position: relative;
+  max-width: var(--frame-max);
+  margin: 0 auto;
+  padding: 28px var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  transition: padding 0.3s ease;
+}
+
+.scrolled .bar,
+.header:focus-within .bar {
+  padding-block: 14px;
+}
+
+/* Wordmark: centred at the top, slides to the left edge of the grid once revealed. */
+.logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition:
+    left 0.4s var(--ease-out),
+    transform 0.4s var(--ease-out);
+}
+
+.scrolled .logo,
+.header:focus-within .logo {
+  left: var(--gutter);
+  transform: translate(0, -50%);
+}
+
+/* Links stay in the layout (and focusable) but invisible until revealed. */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.scrolled .nav,
+.header:focus-within .nav {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.link {
+  padding: 12px 14px;
+  color: var(--cream);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.link:hover {
+  color: var(--gold);
+}
+
+/* Phones: keep the bar to one line, logo + call to action. */
+@media (max-width: 720px) {
+  .link {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .bar,
+  .logo,
+  .nav {
+    transition: none;
+  }
+}

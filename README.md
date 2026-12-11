@@ -1,34 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vision : site de marque (direction « L'Aube » v2)
 
-## Getting Started
+Site one-page de Vision, porté en **Next.js 16** (App Router, TypeScript, CSS Modules) depuis la page statique d'origine.
+Le contenu est déjà séparé du rendu pour pouvoir brancher un CMS ou une base de données ensuite.
 
-First, run the development server:
+## Démarrer
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # build de production
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Variable d'environnement (voir `.env.example`) : `NEXT_PUBLIC_SITE_URL`, l'URL publique du site, utilisée pour les URL absolues de l'image Open Graph.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Structure
 
-## Learn More
+```
+src/
+  app/
+    layout.tsx            polices (next/font), métadonnées
+    page.tsx              la page : assemble les sections
+    globals.css           tokens de la DA (couleurs, polices, espacements)
+    icon.svg              favicon (l'œil)
+    opengraph-image.jpg   image OG (la hero)
+  content/
+    types.ts              modèle de contenu typé
+    home.ts               le contenu actuel (textes, images, liens)
+  lib/
+    content.ts            accès aux données : getSiteContent(), getHomeContent()
+  components/
+    layout/               SiteHeader, SiteFooter, Logo
+    sections/             Hero, Disappear (+ TodoCard), Papers, Method,
+                          Candidates, Quote, Partners, Contact
+    ui/                   AccentHeading, Label, Button, BackdropImage, FramedImage
+public/images/            les 5 illustrations (.jpg, 2400 px)
+docs/                     prompts des illustrations
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Rendre le site dynamique
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Remplacer le corps de `getHomeContent()` / `getSiteContent()` dans `src/lib/content.ts` par un appel au CMS ou à la base, en renvoyant les types de `src/content/types.ts`. Les sections n'ont pas à changer.
+2. Les fonctions sont en `"use cache"` (Cache Components) avec `cacheLife("hours")` et le tag `content` : la page reste pré-rendue. Après une modification dans le CMS, appeler `revalidateTag("content")` depuis un webhook (route handler) ou une server action.
+3. Images distantes : ajouter le domaine du CMS dans `images.remotePatterns` de `next.config.ts`.
+4. Nouvelles pages (manifeste, mentions légales…) : créer `src/app/<route>/page.tsx` et réutiliser les composants `ui/`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Images
 
-## Deploy on Vercel
+`next/image` sert automatiquement du WebP / AVIF redimensionné avec `srcset` à partir des `.jpg` de `public/images/`. Les `.webp` fournis à l'origine ne sont donc plus nécessaires.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Déploiement
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Vercel (recommandé) ou toute plateforme compatible Next.js : `npm run build` puis `npm start`.

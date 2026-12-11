@@ -1,0 +1,42 @@
+.section {
+  background: var(--navy);
+  padding: clamp(80px, 9vw, 130px) var(--gutter);
+}
+
+.inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.title {
+  max-width: 900px;
+  font-size: clamp(36px, 4.2vw, 60px);
+  color: var(--cream);
+}
+
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.chip {
+  padding: 14px 20px;
+  border: 1px solid rgba(246, 239, 223, 0.25);
+  border-radius: 999px;
+  font-size: 16px;
+}
+
+.sectors {
+  margin: 0;
+  max-width: 640px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--text-on-dark);
+}

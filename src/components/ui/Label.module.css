@@ -1,0 +1,49 @@
+:where(.label) {
+  margin: 0;
+  font-family: var(--ff-mono);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.caps {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.sm {
+  font-size: 12px;
+}
+
+.sm.caps {
+  letter-spacing: 0.14em;
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.ink {
+  color: var(--navy);
+}
+
+.muted {
+  color: #6b7a86;
+}
+
+.pill {
+  align-self: flex-start;
+  padding: 8px 14px;
+  border: 1px solid rgba(238, 197, 122, 0.35);
+  border-radius: 999px;
+  background: rgba(7, 26, 44, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Keep a caps pill on one line on phones. */
+@media (max-width: 480px) {
+  .pill.caps {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+}
